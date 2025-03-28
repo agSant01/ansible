@@ -45,3 +45,10 @@
               ansible.builtin.git:
                   repo: 'git@github.com:agSant01/aoc-rust.git'
                   dest: '{{ personal }}/aoc-rust'
+
+      - name: Disaster relief project JS
+        tags: ['github', 'personal']
+        ansible.builtin.git:
+            repo: git@github.com:agSant01/disaster-relief-rest-api.git
+            dest: '{{ personal }}/disaster-relief-rest-api'
+            version: master

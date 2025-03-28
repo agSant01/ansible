@@ -26,6 +26,7 @@
       - ansible.builtin.import_tasks: tasks/golang-setup.yml
       - ansible.builtin.import_tasks: tasks/nvm-setup.yml
       - ansible.builtin.import_tasks: tasks/npm-packages.yml
+      - ansible.builtin.import_tasks: tasks/pnpm-setup.yml
       - ansible.builtin.import_tasks: tasks/ts-setup.yml
       - ansible.builtin.import_tasks: tasks/personal-projects.yml
       - ansible.builtin.import_tasks: tasks/productivity-tools.yml
