@@ -7,14 +7,14 @@
             cmd: |
                 set -o pipefail |
                 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
-            creates: '{{ ansible_env.HOME }}/.cargo/bin/rustc'
+            creates: '{{ ansible_facts.env.HOME }}/.cargo/bin/rustc'
             stdin: 1
         environment:
-            CARGO_HOME: '{{ ansible_env.HOME }}/.cargo'
-            RUSTUP_HOME: '{{ ansible_env.HOME }}/.rustup'
+            CARGO_HOME: '{{ ansible_facts.env.HOME }}/.cargo'
+            RUSTUP_HOME: '{{ ansible_facts.env.HOME }}/.rustup'
 
       - name: Verify "rustup" installation
-        ansible.builtin.command: '{{ ansible_env.HOME }}/.cargo/bin/rustup --version'
+        ansible.builtin.command: '{{ ansible_facts.env.HOME }}/.cargo/bin/rustup --version'
         register: rustup_version
         changed_when: true
 
@@ -23,7 +23,7 @@
             msg: '{{ rustup_version.stdout }}'
 
       - name: Verify "rustc" installation
-        ansible.builtin.command: '{{ ansible_env.HOME }}/.cargo/bin/rustc --version'
+        ansible.builtin.command: '{{ ansible_facts.env.HOME }}/.cargo/bin/rustc --version'
         register: rustc_version
         changed_when: false
 
