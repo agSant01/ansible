@@ -7,7 +7,7 @@
       - core
   vars:
       version: '1.7.1'
-      platform: 'linux-amd64'
+      platform: "{{ 'linux-amd64' if ansible_os_family == 'Linux' else 'macos-arm64' }}"
       download_url: 'https://github.com/jqlang/jq/releases/download/jq-{{ version }}/jq-{{ platform }}'
       install_path: '{{ ansible_env.HOME }}/.local/bin'
 

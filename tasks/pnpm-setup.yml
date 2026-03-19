@@ -1,9 +1,9 @@
 - name: Install pnpm
-  tags: ['pnpm', 'productivity']
+  tags: ['pnpm']
   block:
-    - name: Download pnpm install script
-      ansible.builtin.shell:
-        cmd: set -o pipefail && curl -fsSL https://get.pnpm.io/install.sh | sh
-        chdir: '{{ ansible_env.HOME }}'
-        executable: /bin/bash
-        creates: '{{ ansible_env.HOME }}/.local/bin/pnpm'
+      - name: Download pnpm install script
+        ansible.builtin.shell:
+            cmd: set -o pipefail && curl -fsSL https://get.pnpm.io/install.sh | sh
+            chdir: '{{ ansible_env.HOME }}'
+            executable: /bin/bash
+            creates: '{{ ansible_env.HOME }}/.local/bin/pnpm'

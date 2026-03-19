@@ -2,11 +2,17 @@
   tags: ['install', 'productivity']
   become: false
   block:
-      - name: 'Install developer productivity packages (tmux, tldr, fzf, etc.)'
+      - name: 'Install developer productivity packages (Unix) (tmux, tldr, fzf, etc.)'
         become: true
         ansible.builtin.apt:
             name:
                 ['tmux', 'xclip', 'screenkey', 'tldr', 'ripgrep', 'tree', 'vim']
+        when: ansible_os_family == 'Linux'
+      - name: 'Install developer productivity packages (MacOS) (tmux, tldr, fzf, etc.)'
+        become: false
+        ansible.builtin.homebrew:
+            name: ['tmux', 'xclip', 'tldr', 'ripgrep', 'tree', 'vim']
+        when: ansible_os_family == 'Darwin'
       - name: 'Fd-find setup'
         tags: fd
         ansible.builtin.import_tasks: productivity/fdfind.yml
