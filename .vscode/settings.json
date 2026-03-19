@@ -1,4 +1,5 @@
 {
+    "ansible.python.interpreterPath": "/opt/homebrew/bin/python3",
     "yaml.schemas": {
         "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/playbook": [
             "file:///home/gbrl/ansible/tasks/python-setup.yml"
@@ -14,6 +15,5 @@
     "files.associations": {
         "*.yml": "ansible"
     },
-    "yaml.schemaStore.url": "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks",
-    "ansible.python.interpreterPath": "/opt/homebrew/bin/python3"
+    "yaml.schemaStore.url": "https://raw.githubusercontent.com/ansible/ansible-lint/main/src/ansiblelint/schemas/ansible.json#/$defs/tasks"
 }

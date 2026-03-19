@@ -1,4 +1,5 @@
 - name: Download and Install NPM packages
+  become: false
   tags:
       - node
       - npm

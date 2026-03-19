@@ -1,5 +1,6 @@
 - name: Workspace init
   hosts: localhost
+  gather_facts: true
   vars:
       source_key: './.ssh/id_ed25519'
       dest_key: "{{ lookup('env', 'HOME') }}/.ssh/id_ed25519"
