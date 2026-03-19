@@ -10,7 +10,30 @@ To start setup just copy/pasta:
 ./install && ansible-playbook -t dotfiles --ask-become-pass --ask-vault-pass local.yml
 ```
 
+Without vault
+
+```bash
+./install && ansible-playbook -t dotfiles --ask-become-pass local.yml
+```
+
+To list all available tags use 
+```bash
+ansible-playbook --list-tags local.yml
+```
+
+To skip tags use `--skip-tags`
+
 ## TLDR;
+
+### Link .ssh key
+
+Link the public key used for github on `./.ssh`
+
+```bash
+# public and private key
+ln -s $HOME/.ssh/<key> ./ssh/
+```
+
 
 ### Encrypt/Decrypt File
 

@@ -1,5 +1,5 @@
-- name: 'Fd-find setup'
-  become: false
+- name: 'Fd-find setup Debian'
+  when: ansible_facts.os_family == 'Debian'
   vars:
       fd_architecture: "{{ 'aarch64-unknown-linux-musl' if ansible_os_family == 'Linux' else 'aarch64-apple-darwin' }}"
   block:
@@ -18,7 +18,7 @@
             state: directory
             mode: '0755'
 
-      - name: 'Downloading fd-find {{ fdfind_latest.json.tag_name }}'
+      - name: 'Downloading fd-find release'
         register: fdfind_repo
         become: false
         ansible.builtin.unarchive:
@@ -33,7 +33,7 @@
       - name: Ensure '{{ ansible_env.HOME }}/.local/bin' exists # noqa: name[template]
         become: true
         ansible.builtin.file:
-            path: '{{ ansible_env.HOME }}/.local/bin'
+            path: '{{ ansible_facts.env.HOME }}/.local/bin'
             state: directory
             mode: '0755'
             recurse: true
@@ -42,7 +42,7 @@
         become: true
         ansible.builtin.copy:
             src: '{{ fdfind_repo.dest }}/fd'
-            dest: '{{ ansible_env.HOME }}/.local/bin/fd'
+            dest: '{{ ansible_facts.env.HOME }}/.local/bin/fd'
             mode: '0755'
 
       - name: Create /usr/local/man/man1 if it doesn't exist
@@ -61,3 +61,18 @@
             src: '{{ fdfind_repo.dest }}/fd.1'
             dest: '/usr/local/man/man1/fd.1'
             mode: '0644'
+
+- name: Fd-find setup macOS
+  when: ansible_facts.os_family == 'Darwin'
+  block:
+      - name: Install fd-find with brew
+        community.general.homebrew:
+            name: fd
+            state: present
+      - name: Verify fd-find installation
+        ansible.builtin.command: 'fd --version'
+        register: fdfind_version_output
+        changed_when: true
+      - name: Show fd-find version installed
+        ansible.builtin.debug:
+            msg: 'fd version: {{ fdfind_version_output.stdout }}'

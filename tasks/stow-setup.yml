@@ -5,6 +5,7 @@
       - stow-bin
   block:
       - name: Install CPANM
+        become: true
         register: cpanm_install
         changed_when: "'Working on' in cpanm_install.stdout"
         ansible.builtin.shell:
@@ -23,18 +24,21 @@
             url: http://ftp.gnu.org/gnu/stow/stow-latest.tar.gz
             dest: '/tmp/stow-latest.tar.gz'
             mode: '0644'
+            force: true
 
       - name: Download the GPG signature for the package
         ansible.builtin.get_url:
             url: http://ftp.gnu.org/gnu/stow/stow-latest.tar.gz.sig
             dest: '/tmp/stow-latest.tar.gz.sig'
             mode: '0644'
+            force: true
 
       - name: Download the GNU GPG Public Key package
         ansible.builtin.get_url:
             url: http://ftp.gnu.org/gnu/gnu-keyring.gpg
             dest: '/tmp/gnu-keyring.gpg'
             mode: '0644'
+            force: true
 
       - name: Verify the signature of the downloaded file
         ansible.builtin.shell:

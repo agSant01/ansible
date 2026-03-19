@@ -12,9 +12,19 @@
             force_apt_get: true
             update_cache: true
             state: present
+        when: ansible_facts.distribution == 'Ubuntu'
         tags:
             - install
             - core
+
+      - name: Update Homebrew
+        community.general.homebrew:
+            update_homebrew: true
+        when: ansible_facts.distribution == 'MacOSX'
+        tags:
+            - install
+            - core
+
   tasks:
       - ansible.builtin.import_tasks: tasks/core-setup.yml
       - ansible.builtin.import_tasks: tasks/ssh.yml

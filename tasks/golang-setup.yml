@@ -6,15 +6,26 @@
       - core
   vars:
       golang_version: '1.23.4'
-      golang_download_url: 'https://go.dev/dl/go{{ golang_version }}.linux-amd64.tar.gz'
       golang_install_path: '/usr/local'
-
   block:
+      - name: Get system OS
+        ansible.builtin.set_fact:
+            system_os: '{{ ansible_facts.system | lower }}'
+
+      - name: Get system architecture
+        ansible.builtin.set_fact:
+            system_arch: '{{ ansible_facts.architecture }}'
+
+      - name: Download URL for Go {{ golang_version }} for {{ system_os }}-{{ system_arch }}
+        ansible.builtin.set_fact:
+            golang_download_url: 'https://go.dev/dl/go{{ golang_version }}.{{ system_os }}-{{ system_arch }}.tar.gz'
+
       - name: Download Go tarball from {{ golang_download_url }}
         ansible.builtin.get_url:
             url: '{{ golang_download_url }}'
             dest: /tmp/go-{{ golang_version }}.tar.gz
             mode: '0644'
+            force: true
 
       - name: Remove old Go installation if exists
         ansible.builtin.file:

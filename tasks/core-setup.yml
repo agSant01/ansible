@@ -1,26 +1,19 @@
-- name: Install System Packages 1 (build-essential, cmake, pkg-config, pthread)
-  become: true
-  ansible.builtin.apt:
-      name: ['build-essential', 'cmake', 'pkg-config', 'libpthread-stubs0-dev']
-  tags:
-      - install
-      - core
-
-- name: Install System Packages 2 (unzip, libtool, libtool-bin)
-  become: true
-  ansible.builtin.apt:
-      name: ['unzip', 'libtool', 'libtool-bin']
-  tags:
-      - install
-      - core
-
-- name: Install System Packages 3 (the rest)
+# Ubuntu Section
+- name: Install System Packages for Ubuntu
   become: true
   ansible.builtin.apt:
       name:
           [
+              'build-essential',
+              'cmake',
+              'pkg-config',
+              'libpthread-stubs0-dev',
+              'unzip',
+              'libtool',
+              'libtool-bin',
               'git',
               'curl',
+              'gpg',
               'htop',
               'lsof',
               'ccache',
@@ -28,13 +21,44 @@
               'moreutils',
               'xdg-utils',
           ]
+  when: ansible_facts.distribution == 'Ubuntu'
   tags:
       - install
       - core
 
-- name: Install System Packages for WSL2 compatibility
+# Windows WSL Section
+- name: Install System Packages for Windows WSL compatibility
   become: true
   ansible.builtin.apt:
       name: ['wslu']
+  when: ansible_facts.distribution == 'Window'
   tags:
       - wsl
+
+# macOS Section
+- name: Install GPG for macOS
+  community.general.homebrew:
+      name: ['gnupg', 'pinentry-mac', 'gnu-tar']
+      state: present
+  when: ansible_facts.distribution == 'MacOSX'
+  tags:
+      - install
+      - core
+
+- name: Install OhMyZsh for macOS
+  become: false
+  when: ansible_facts.distribution == 'MacOSX'
+  tags:
+      - install
+      - core
+      - zsh
+  block:
+      - name: Check if OhMyZsh is already installed
+        ansible.builtin.stat:
+            path: '{{ ansible_facts.env.HOME }}/.oh-my-zsh'
+        register: ohmyzsh_stat
+
+      - name: Install OhMyZsh
+        when: not ohmyzsh_stat.stat.exists
+        ansible.builtin.shell: |
+            sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"

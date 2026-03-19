@@ -1,5 +1,56 @@
 #!/usr/bin/env bash
-sudo apt install software-properties-common
-sudo apt-add-repository --yes --update ppa:ansible/ansible
-sudo apt-get update -y
-sudo apt install ansible
+
+# Color definitions
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+
+# if ubuntu, install ansible
+if [[ "$(uname -a)" == *"Ubuntu"* ]]; then
+    echo -e "${GREEN}✅ Detected Ubuntu OS${NC}"
+    echo -e "${BLUE}🚀 Installing Ansible for Ubuntu...${NC}"
+
+    sudo apt install software-properties-common
+    sudo apt-add-repository --yes --update ppa:ansible/ansible
+    sudo apt-get update -y
+    sudo apt install ansible
+
+    echo -e "${GREEN}✅ Ansible installation completed on Ubuntu!${NC}"
+elif [[ "$(uname -a)" == *"Darwin"* ]]; then
+    echo -e "${GREEN}✅ Detected macOS${NC}"
+    echo -e "${BLUE}🚀 Installing Ansible for macOS...${NC}"
+
+    # Check if Homebrew is installed
+    if ! command -v brew &> /dev/null; then
+        echo -e "${YELLOW}⚠️  Homebrew not found. Installing Homebrew...${NC}"
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+        
+        # Add Homebrew to PATH for the current session
+        echo >> /Users/gsantiago/.zprofile
+        echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> /Users/gsantiago/.zprofile
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+
+        #  Verify Homebrew installation
+        if ! command -v brew &> /dev/null; then
+            echo -e "${RED}❌ Homebrew installation failed. Please install Homebrew manually and re-run the script.${NC}"
+            exit 1
+        fi
+    fi
+
+    brew update
+    brew install ansible
+else
+    echo -e "${RED}❌ Unsupported OS. This script supports only Ubuntu and macOS.${NC}"
+    exit 1
+fi
+
+# sucess message with version
+echo -e "${GREEN}✅ Ansible has been installed successfully  !${NC}"
+ansible --version
+
+# completed 
+echo -e "${GREEN}🎉 Installation script completed successfully!${NC}"
+
+exit 0;

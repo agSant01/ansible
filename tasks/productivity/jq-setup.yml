@@ -7,9 +7,10 @@
       - core
   vars:
       version: '1.7.1'
-      platform: "{{ 'linux-amd64' if ansible_os_family == 'Linux' else 'macos-arm64' }}"
-      download_url: 'https://github.com/jqlang/jq/releases/download/jq-{{ version }}/jq-{{ platform }}'
-      install_path: '{{ ansible_env.HOME }}/.local/bin'
+      system: "{{ 'linux' if ansible_facts.os_family == 'Debian' else 'macos' }}"
+      arch: '{{ ansible_facts.architecture }}'
+      download_url: 'https://github.com/jqlang/jq/releases/download/jq-{{ version }}/jq-{{ system }}-{{ arch }}'
+      install_path: '{{ ansible_facts.env.HOME }}/.local/bin'
 
   block:
       - name: Download jq binary zip from {{ download_url }}
@@ -17,6 +18,7 @@
             url: '{{ download_url }}'
             dest: '{{ install_path }}/jq'
             mode: '0755'
+            force: true
 
       - name: Verify jq installation
         ansible.builtin.command: '{{ install_path }}/jq --version'

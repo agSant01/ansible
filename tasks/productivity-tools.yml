@@ -2,12 +2,12 @@
   tags: ['install', 'productivity']
   become: false
   block:
-      - name: 'Install developer productivity packages (Unix) (tmux, tldr, fzf, etc.)'
+      - name: 'Install developer productivity packages Debian (tmux, tldr, fzf, etc.)'
         become: true
+        when: ansible_facts.os_family == 'Debian'
         ansible.builtin.apt:
             name:
                 ['tmux', 'xclip', 'screenkey', 'tldr', 'ripgrep', 'tree', 'vim']
-        when: ansible_os_family == 'Linux'
       - name: 'Install developer productivity packages (MacOS) (tmux, tldr, fzf, etc.)'
         become: false
         ansible.builtin.homebrew:
