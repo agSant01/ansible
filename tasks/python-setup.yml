@@ -1,12 +1,18 @@
 - name: Setup python
   tags: ['install', 'python']
   block:
-    - name: Install Python3 and Virtualenv
-      become: true
-      ansible.builtin.apt:
-        name: ['python3', 'python3-pip', 'virtualenv']
+      - name: Install Python3 and Virtualenv on Ubuntu
+        become: true
+        when: ansible_facts.distribution == 'Ubuntu'
+        ansible.builtin.apt:
+            name: ['python3', 'python3-pip', 'virtualenv']
 
-    - name: Install pip packages (ansible-lint, etc.)
-      ansible.builtin.pip:
-        break_system_packages: true
-        name: ['ansible-lint']
+      - name: Install Python3 and Virtualenv on macOS
+        when: ansible_facts.distribution == 'MacOSX'
+        community.general.homebrew:
+            name: ['python3', 'virtualenv']
+
+      - name: Install pip packages (ansible-lint, etc.)
+        ansible.builtin.pip:
+            break_system_packages: true
+            name: ['ansible-lint']

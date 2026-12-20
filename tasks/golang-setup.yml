@@ -5,7 +5,7 @@
       - lang
       - core
   vars:
-      golang_version: '1.23.4'
+      golang_version: '1.27.5'
       golang_install_path: '/usr/local'
   block:
       - name: Get system OS
