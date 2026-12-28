@@ -13,9 +13,12 @@
       - stow
 
 - name: Stow .dotfiles in {{ ansible_facts.env.HOME }}
-  ansible.builtin.shell: cd $HOME/.dotfiles && ./install.sh --ignore-existing-ok
+  # install.sh backs up ~/.bashrc on its first run and refuses to run again
+  # while that backup exists, so skip once it's there. Re-stow by hand with
+  # ./install.sh --force.
+  ansible.builtin.shell: cd $HOME/.dotfiles && ./install.sh
   args:
-      creates: '{{ ansible_facts.env.HOME }}/.custom_dotfiles_env'
+      creates: '{{ ansible_facts.env.HOME }}/.bashrc.bk'
   register: out
   tags:
       - install
@@ -23,7 +26,7 @@
       - stow
 
 - name: .dotfiles install check
-  failed_when: "'Warning' in out.stdout_lines"
+  failed_when: "'WARNING' in (out.stderr | default(''))"
   ansible.builtin.debug:
       msg: '{{ out.stdout_lines }}'
   tags:
